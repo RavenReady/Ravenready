@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raven Ready — Phoenix Raven Selection Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #050608;
+    --dark: #0a0c10;
+    --panel: #0f1218;
+    --border: #1a1f2a;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --blue-glow: rgba(37, 99, 235, 0.15);
+    --white: #f0f2f5;
+    --muted: #6b7280;
+    --accent: #93c5fd;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 6, 8, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--blue-light); }
+
+  .nav-cta {
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--blue-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 60%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(26, 31, 42, 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 31, 42, 0.4) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--blue-light);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .hero-headline .highlight {
+    color: var(--blue-light);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+  }
+
+  .hero-proof {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-proof span { color: var(--accent); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .stats-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--blue-light);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    color: #9ca3af;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 620px;
+  }
+
+  /* STORY */
+  .story { background: var(--dark); }
+
+  .story-quote {
+    border-left: 3px solid var(--blue);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: var(--blue-glow);
+  }
+
+  .story-quote p {
+    font-size: 1.15rem;
+    color: var(--white);
+    font-style: italic;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .story-quote .quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--blue-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+    font-style: normal;
+  }
+
+  /* WHAT'S INSIDE */
+  .inside { background: var(--black); }
+
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+
+  .module {
+    background: var(--panel);
+    padding: 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .module:hover { background: #131720; }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .module-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .module-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .module-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--blue-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* WHO IT'S FOR */
+  .for-section { background: var(--dark); }
+
+  .for-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .for-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .for-card.yes { border-color: rgba(37, 99, 235, 0.4); }
+  .for-card.no { border-color: rgba(107, 114, 128, 0.3); }
+
+  .for-card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .for-card.yes .for-card-label { color: var(--blue-light); }
+  .for-card.no .for-card-label { color: var(--muted); }
+
+  .for-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .for-list li {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .for-list li::before {
+    position: absolute;
+    left: 0;
+    font-size: 0.8rem;
+  }
+
+  .for-card.yes .for-list li::before { content: '→'; color: var(--blue-light); }
+  .for-card.no .for-list li::before { content: '×'; color: var(--muted); }
+
+  /* MANTRA */
+  .mantra {
+    background: var(--blue);
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mantra::before {
+    content: 'FIGHT THE LITTLE MAN';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  .mantra-inner { position: relative; z-index: 1; }
+
+  .mantra-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+
+  .mantra-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--black);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .price-tag {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin: 1.5rem 0;
+  }
+
+  .price-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .cta-guarantee {
+    margin-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--blue-light); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .for-grid { grid-template-columns: 1fr; }
+    .modules { grid-template-columns: 1fr; }
+    nav { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RAVEN <span>READY</span></div>
+  <a href="https://ravenreadyguide.gumroad.com/l/qsgij" class="nav-cta" target="_blank">Get the Guide — $27</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Phoenix Raven Selection Prep</div>
+    <h1 class="hero-headline">
+      Most People
+      <span class="highlight">Never Make It.</span>
+      Here's Why.
+    </h1>
+    <p class="hero-sub">
+      The Phoenix Raven program is one of the rarest designations in the Air Force. 
+      <strong>I earned it.</strong> This is the guide I wish existed before I showed up — 
+      the fitness standards, the daily structure, and the mental framework that gets you through 
+      when everything in you wants to stop.
+    </p>
+    <div class="hero-actions">
+      <a href="https://ravenreadyguide.gumroad.com/l/qsgij" class="btn-primary" target="_blank">
+        Get Raven Ready — $27
+      </a>
+      <div class="hero-proof">8-week program &nbsp;·&nbsp; <span>instant download</span> &nbsp;·&nbsp; no equipment needed</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-value">95%</div>
+      <div class="stat-label">PT Score to Be Competitive</div>
+    </div>
+    <div>
+      <div class="stat-value">8</div>
+      <div class="stat-label">Weeks to Raven-Level Output</div>
+    </div>
+    <div>
+      <div class="stat-value">500</div>
+      <div class="stat-label">Reps. Single Movement. Real.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story">
+  <div class="section-inner">
+    <div class="section-eyebrow">Why This Guide Exists</div>
+    <h2 class="section-title">I Didn't Do It Because It Was Easy.</h2>
+    <p class="section-body">
+      I became a Phoenix Raven because I needed to do something extremely hard — and make it. 
+      The program is one of the most demanding and least talked-about specialties in the entire Air Force. 
+      Most people have never heard of it. The ones who have usually don't know what it actually takes to get there.
+    </p>
+
+    <div class="story-quote">
+      <p>"Your body can push way further than you think it can. The question is whether your mind will let it. I created a saying that got me through every single hard moment during training. Four words I still use today."</p>
+      <div class="quote-attr">— Phoenix Raven Veteran, Author</div>
+    </div>
+
+    <p class="section-body">
+      This guide isn't about classified secrets. It's about fitness, structure, and the one thing nobody 
+      warns you about before you show up: the mental wall. Ninety days of honest work is all you need — 
+      if you're willing to commit.
+    </p>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside">
+  <div class="section-inner">
+    <div class="section-eyebrow">What's Inside</div>
+    <h2 class="section-title">Five Sections. Zero Filler.</h2>
+    <p class="section-body">Everything built from real experience going through pre-Raven and Raven school — not theory, not guesswork.</p>
+
+    <div class="modules">
+      <div class="module">
+        <div class="module-num">01</div>
+        <div class="module-title">What It Takes to Be Competitive</div>
+        <div class="module-desc">The real PT standard — and why the official number and the competitive number are different. Know this before you show up.</div>
+        <span class="module-tag">Standards</span>
+      </div>
+      <div class="module">
+        <div class="module-num">02</div>
+        <div class="module-title">The Training Structure</div>
+        <div class="module-desc">The exact daily breakdown — 8am calisthenics, progressive runs from 3 to 10 miles, afternoon baton training and Verbal Judo. All of it.</div>
+        <span class="module-tag">Structure</span>
+      </div>
+      <div class="module">
+        <div class="module-num">03</div>
+        <div class="module-title">8-Week Solo Prep Program</div>
+        <div class="module-desc">A complete bodyweight program — no gym, no equipment. Starts with form, builds to Raven-level volume. Week by week, rep by rep.</div>
+        <span class="module-tag">Programming</span>
+      </div>
+      <div class="module">
+        <div class="module-num">04</div>
+        <div class="module-title">Recovery Is Non-Negotiable</div>
+        <div class="module-desc">Epsom salt, hydration, sleep, active recovery. The habits that keep you in the fight day after day when the volume gets real.</div>
+        <span class="module-tag">Recovery</span>
+      </div>
+      <div class="module">
+        <div class="module-num">05</div>
+        <div class="module-title">Fight the Little Man</div>
+        <div class="module-desc">The mental framework nobody talks about. How to push through the wall when your body has already quit — and why your real limits are much further out than you think.</div>
+        <span class="module-tag">Mindset</span>
+      </div>
+      <div class="module">
+        <div class="module-num">++</div>
+        <div class="module-title">Insider Knowledge</div>
+        <div class="module-desc">AMC base advantages, 5-level timelines, what Pre-Raven actually is, why recovery separates finishers from washouts, and what the cadre are really looking for.</div>
+        <span class="module-tag">Bonus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="for-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who This Is For</div>
+    <h2 class="section-title">Be Honest With Yourself.</h2>
+
+    <div class="for-grid">
+      <div class="for-card yes">
+        <div class="for-card-label">This is for you if —</div>
+        <ul class="for-list">
+          <li>You're active duty Air Force pursuing Phoenix Raven</li>
+          <li>You want to know what selection actually demands before you show up</li>
+          <li>You're building your fitness base before Pre-Raven</li>
+          <li>You understand the mental side matters as much as the physical</li>
+          <li>You're willing to do the work consistently for 8 weeks</li>
+        </ul>
+      </div>
+      <div class="for-card no">
+        <div class="for-card-label">This is not for you if —</div>
+        <ul class="for-list">
+          <li>You're looking for shortcuts or an easy program</li>
+          <li>You're not willing to do the mental work alongside the physical</li>
+          <li>You want to coast through selection on talent alone</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANTRA -->
+<div class="mantra">
+  <div class="mantra-inner">
+    <div class="mantra-quote">"Fight the Little Man."</div>
+    <p class="mantra-sub">Four words I made up in the middle of training at the exact moment I wanted to quit. I didn't hear it anywhere. It just came out — and it worked every single time after that.</p>
+    <a href="https://ravenreadyguide.gumroad.com/l/qsgij" class="btn-primary" target="_blank" style="background:white;color:#1d4ed8;">Get the Full Guide — $27</a>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Ready to Start</div>
+    <h2 class="section-title">One Decision. Eight Weeks.</h2>
+    <p class="section-body" style="margin: 0 auto 1rem; text-align:center;">
+      Instant download. No equipment. No gym. Just the program, the structure, and the mindset framework built by someone who went through it and made it out the other side.
+    </p>
+    <div class="price-tag">$27</div>
+    <div class="price-sub">One time — yours forever — instant download</div>
+    <a href="https://ravenreadyguide.gumroad.com/l/qsgij" class="btn-primary" target="_blank">
+      Get Raven Ready Now
+    </a>
+    <div class="cta-guarantee">Delivered instantly via Gumroad &nbsp;·&nbsp; PDF/Word format &nbsp;·&nbsp; Questions? ravenreadyguide@gmail.com</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RAVEN <span>READY</span></div>
+  <div class="footer-copy">Built by a Phoenix Raven veteran &nbsp;·&nbsp; ravenreadyguide@gmail.com</div>
+</footer>
+
+</body>
+</html>
